@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.profile-build/
+.profile-tools/
+.scratch/
+.DS_Store
+Plan/
+PRODUCT.md
+DESIGN.md
+preview.html
+local_migrate.py

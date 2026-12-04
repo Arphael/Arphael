@@ -1,0 +1,26 @@
+[
+  {
+    "type": "normal",
+    "fileName": "activity-dark.svg",
+    "backgroundColor": "#0D1117",
+    "foregroundColor": "#E5F2DC",
+    "strongColor": "#BEF264",
+    "weakColor": "#B4C5AD",
+    "radarColor": "#BEF264",
+    "contribColors": ["#18231B", "#14532D", "#15803D", "#22C55E", "#BEF264"],
+    "growingAnimation": false,
+    "l10n": {"commit": "Commits", "repo": "Repos", "review": "Reviews", "pullreq": "PR", "issue": "Issues", "contrib": "contributions"}
+  },
+  {
+    "type": "normal",
+    "fileName": "activity-light.svg",
+    "backgroundColor": "#F6F9F1",
+    "foregroundColor": "#17351E",
+    "strongColor": "#326112",
+    "weakColor": "#45623C",
+    "radarColor": "#326112",
+    "contribColors": ["#E3EDD9", "#A3D977", "#65A30D", "#3F821C", "#235512"],
+    "growingAnimation": false,
+    "l10n": {"commit": "Commits", "repo": "Repos", "review": "Reviews", "pullreq": "PR", "issue": "Issues", "contrib": "contributions"}
+  }
+]

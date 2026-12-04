@@ -1,0 +1,24 @@
+{
+  "username": "Arphael",
+  "display_name": "Alejandro Reyes | Arphael",
+  "location": "Mexico",
+  "role": "Junior Full-Stack Developer",
+  "bio": "I turn ideas into working web applications. My focus is Laravel, Vue, and building a stronger foundation in backend architecture.",
+  "stack": ["PHP", "Laravel", "Vue", "JavaScript", "SQLite", "MySQL"],
+  "interests": ["Web product development", "Data modeling", "Backend architecture"],
+  "learning": "API design, data modeling, and backend architecture",
+  "background": "Self-taught developer learning through personal projects and hands-on problem solving.",
+  "experience": ["Building web applications with PHP and Laravel, including CRUD features and relational data models.", "Working with SQLite and MySQL, using documentation, examples, and AI-assisted development to solve problems and keep learning."],
+  "availability": "Open to remote junior developer roles and internships.",
+  "languages": ["Spanish", "English: fluent professional communication"],
+  "links": {
+    "Email": "mailto:githubalejandro@gmail.com"
+  },
+  "projects": [
+    {
+      "repo": "Arphael/AtelieRoot",
+      "description": "A local-first Markdown editor with automatic saving. Documents stay as .md files on your computer, with a browser-based interface."
+    }
+  ],
+  "case_studies": []
+}

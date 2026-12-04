@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-labelledby="title desc">
+<title id="title">3D activity pending</title><desc id="desc">The first GitHub Actions run will generate the real calendar, radar, and languages.</desc>
+<rect x=".5" y=".5" width="959" height="239" rx="16" fill="#0D1117" stroke="#344531"/>
+<g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" fill="#E5F2DC"><text x="28" y="48" font-size="16" fill="#BEF264">$ sync --public --3d</text><text x="28" y="103" font-size="26" fill="#BEF264" font-weight="700">First sync pending</text><text x="28" y="148" font-size="16" fill="#E5F2DC">GitHub Actions will generate your real calendar, radar, and languages.</text><text x="28" y="190" font-size="14" fill="#B4C5AD">Actions &gt; Update profile &gt; Run workflow</text></g></svg>

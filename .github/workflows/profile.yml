@@ -1,0 +1,80 @@
+name: Update profile
+
+on:
+  push:
+    branches: [main]
+    paths: ['profile.json', 'calendar.json', 'scripts/**', 'requirements.txt', '.github/workflows/profile.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '23 9 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-profile
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.repository == 'Arphael/Arphael'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out profile
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Set up Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Check out pinned 3D generator
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: yoshi389111/github-profile-3d-contrib
+          ref: 7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3 / MIT
+          path: .profile-tools/3d
+          persist-credentials: false
+      - name: Install avatar conversion
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Test generators
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/calendar.test.mjs
+      - name: Stage profile and cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/generate.py
+      - name: Stage real contribution calendar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          USER_NAME=$(python -c 'import json; print(json.load(open("profile.json"))["username"])')
+          node scripts/calendar.mjs .profile-tools/3d/dist/index.js .profile-build "$USER_NAME"
+      - name: Validate and publish complete asset set
+        run: python scripts/publish.py --calendar
+      - name: Commit only expected assets and README
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- README.md assets/terminal-dark.svg assets/terminal-light.svg assets/terminal-mobile-dark.svg assets/terminal-mobile-light.svg assets/activity-dark.svg assets/activity-light.svg assets/activity-mobile-dark.svg assets/activity-mobile-light.svg
+          for i in 1 2 3 4; do
+            for theme in dark light; do
+              for variant in '' 'mobile-'; do
+                for kind in project case; do
+                  path="assets/$kind-$i-$variant$theme.svg"
+                  if [[ -f "$path" ]] || git ls-files --error-unmatch "$path" >/dev/null 2>&1; then
+                    git add -- "$path"
+                  fi
+                done
+              done
+            done
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Update public profile assets"
+            git push
+          fi
